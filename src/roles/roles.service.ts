@@ -23,7 +23,7 @@ export class RolesService {
         });
 
         if (existingRole) {
-            throw new NotFoundException('Role already added');
+            throw new BadRequestException('Role already added');
         }
 
         const matchPermission = await this.permissionData.find({
@@ -113,4 +113,28 @@ export class RolesService {
         };
     }
 
+    async seedDefaultRoles(){
+
+        const permissionName = ['product.create','product.update','roles.create','roles..update'];
+
+        const permissions = await this.permissionData.find({
+            name: {$in: permissionName},
+        }).select('_id');
+
+        const permissionIds = permissions.map(
+            permission => permission._id
+        );
+
+        const defaultRoles = ['super-admin'];
+
+        for(const name of defaultRoles){
+            await this.rolesData.updateOne(
+                {name},
+                {$setOnInsert: {name,permissions: permissionIds,}},
+                {upsert:true}
+            );
+        }
+
+        return 'Default roles created successfully';
+    }
 }

@@ -26,7 +26,8 @@ export class AuthService {
 
         const user =  await this.userService.fetchprofile(undefined,email.toLowerCase());
 
-
+        console.log(user);
+        
         const isMatch = await bcrypt.compare(password,user.password);
 
         if(!isMatch){

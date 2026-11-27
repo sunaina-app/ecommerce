@@ -100,13 +100,13 @@ export class UsersService {
             const users = await this.usersData.findOne({ email: email.toLowerCase() });
 
             if (!users) {
-                throw new NotFoundException(`User with ${email} not found`);
+                throw new BadRequestException(`User with ${email} not found`);
             }
-
+            
             const matchRole = await this.rolesData.findById(users.role);
-
+            
             if (!matchRole) {
-                throw new NotFoundException('Role does not exist');
+                throw new BadRequestException('Role does not exist');
             }
 
             return {
@@ -148,7 +148,7 @@ export class UsersService {
             updateData.profile_photo = imagepath;
         }
 
-        const updatedUser = await this.usersData.findByIdAndUpdate(id, updateData, { new: true, runValidators: true });
+        const updatedUser = await this.usersData.findByIdAndUpdate(id, updateData, { new: true, runValidators: true }).populate('role','name');
 
         if (!updatedUser) {
             throw new NotFoundException(`User with id ${id} not found`);

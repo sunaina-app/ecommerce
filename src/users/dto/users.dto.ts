@@ -68,13 +68,6 @@ export class UpdateUserDto {
     })
     mobileNo?: number;
 
-    @IsString()
-    @ApiProperty({
-         type: 'string',
-        example: 'Admin'
-    })
-    role?: Role;
-
     @IsOptional()
     @ApiPropertyOptional({ type: 'string', format: 'binary' })
     image?: any;

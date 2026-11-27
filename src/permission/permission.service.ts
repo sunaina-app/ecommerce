@@ -85,4 +85,18 @@ export class PermissionService {
             deletedCount: result.deletedCount,
         }
     }
+
+    async seedDefaultPermissions(){
+         const defaultRoles = ['product.create','product.update'];
+
+        for(const name of defaultRoles){
+            await this.permissionData.updateOne(
+                {name},
+                {$setOnInsert: {name}},
+                {upsert:true}
+            );
+        }
+
+        return 'Default roles created successfully';
+    }
 }
