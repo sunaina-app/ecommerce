@@ -17,6 +17,7 @@ export class UserResponseDto {
     mobileNo?: string;
 
     @Expose()
+    @Transform(({value}) => value?.name ?? value.toString())
     role!: string;
 
     @Expose()

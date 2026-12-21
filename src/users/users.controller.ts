@@ -11,6 +11,7 @@ import { Role } from 'src/roles/roles.enum';
 import { PaginationQueryDto } from 'src/common/dto/pagination-query.dto';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Types } from 'mongoose';
+import { JwtAuthGuard } from 'src/auth/guards/jwt-auth-guard';
 
 @ApiTags('Users')
 @Controller({
@@ -81,7 +82,7 @@ export class UsersController {
         return this.usersService.createUser(userDto, imagepath);
     }
 
-    @Get('/all')
+    @Get('/list')
     @UseGuards(AuthGuard, RolesGuard)
     @Roles(Role.Admin)
     @ApiOperation({ summary: 'Fetch all user' })
@@ -91,7 +92,7 @@ export class UsersController {
         return this.usersService.fetchAllUsers(paginationQuery);
     }
 
-    @Put('/updateProfile/:id')
+    @Put('/:id')
     @UseGuards(AuthGuard, RolesGuard)
     @Roles(Role.Admin, Role.User)
     @ApiOperation({ summary: 'Update user profile' })
@@ -161,7 +162,7 @@ export class UsersController {
         return this.usersService.updateProfile(objectId, updateUserDto, imagepath);
     }
 
-    @Delete('/deleteUser/:id')
+    @Delete('/:id')
     @UseGuards(AuthGuard, RolesGuard)
     @Roles(Role.Admin)
     @ApiOperation({ summary: 'Delete specific user' })
@@ -177,7 +178,7 @@ export class UsersController {
         return this.usersService.deleteUser(objectId);
     }
 
-    @UseGuards(AuthGuard,RolesGuard)
+    @UseGuards(JwtAuthGuard,RolesGuard)
     @Get('/profile/:id')
     @Roles(Role.Admin, Role.User)
     @ApiOperation({ summary: 'Fecth specific user' })
