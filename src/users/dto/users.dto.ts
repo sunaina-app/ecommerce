@@ -36,11 +36,10 @@ export class UserDto {
     })
     mobileNo?: number;
 
-    @IsEnum(Role)
+    @IsString()
     @ApiProperty({
-        enum: Role,
-        example: Role.Admin,
-        description: 'Role'
+        type: 'string',
+        example: 'Admin'
     })
     role!: Role;
 
@@ -68,14 +67,6 @@ export class UpdateUserDto {
         description: 'Mobile Number'
     })
     mobileNo?: number;
-
-    @IsEnum(Role)
-    @ApiProperty({
-        enum: Role,
-        example: Role.Admin,
-        description: 'Role'
-    })
-    role?: Role;
 
     @IsOptional()
     @ApiPropertyOptional({ type: 'string', format: 'binary' })

@@ -128,7 +128,7 @@ export class CartService {
 
             } else if (qty == 0) {
 
-                const deleteProduct = await this.cart.findOneAndDelete({ product_id: productObjectId });
+                const deleteProduct = await this.cart.findOneAndDelete({ product_id: productObjectId, user_id:userObjectId });
 
                 if (!deleteProduct) {
                     throw new NotFoundException(`Product with ID ${productId} was not found in your cart`);

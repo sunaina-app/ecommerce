@@ -19,6 +19,7 @@ export class ProductsService {
             price: product.price,
             variant: product.variant,
             images: imagepath,
+            category: new Types.ObjectId(product.category),
         });
 
         const saveProduct = await newProduct.save();
@@ -43,6 +44,10 @@ export class ProductsService {
 
         if (imagepath?.length) {
             updateData.images = imagepath;
+        }
+
+        if(updateData.category){
+            updateData.category = new Types.ObjectId(updateData.category);
         }
 
         const updatedProduct = await this.products.findByIdAndUpdate(
