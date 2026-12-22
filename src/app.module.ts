@@ -13,8 +13,8 @@ import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { LoggerMiddleware } from './common/middleware/logger.middleware';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
-import { PermissionModule } from './permission/permission.module';
 import { RolesModule } from './roles/roles.module';
+import { CategoryModule } from './category/category.module';
 
 @Module({
   imports: [
@@ -33,8 +33,8 @@ import { RolesModule } from './roles/roles.module';
         uri: configService.get<string>('MONGO_URI')
       })
     }),
-    PermissionModule,
     RolesModule,
+    CategoryModule,
   ],
 
   controllers: [AppController],
@@ -47,7 +47,7 @@ import { RolesModule } from './roles/roles.module';
     {
       provide:APP_INTERCEPTOR,
       useClass:TransformInterceptor
-    }
+    },
   ],
 
 })

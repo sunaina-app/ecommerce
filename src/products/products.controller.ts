@@ -1,9 +1,6 @@
 import { BadRequestException, Body, Controller, Delete, Get, MaxFileSizeValidator, Param, ParseFilePipe, Post, Put, Query, UploadedFiles, UseGuards, UseInterceptors } from '@nestjs/common';
 import { ProductsService } from './products.service';
 import { ProductDto, UpdateProductDto } from './dto/products.dto';
-import { Roles } from 'src/roles/roles.decorator';
-import { Role } from 'src/roles/roles.enum';
-import { RolesGuard } from 'src/common/guards/roles.guard';
 import { AuthGuard } from 'src/common/guards/auth.guard';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
@@ -11,8 +8,9 @@ import { extname } from 'path';
 import { PaginationQueryDto } from 'src/common/dto/pagination-query.dto';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Types } from 'mongoose';
-import { PermissionGuard } from 'src/permission/permission.guard';
-import { RequirePermissions } from 'src/permission/permission.decorator';
+import { PERMISSIONS } from 'src/constants/permissions';
+import { PermissionGuard } from 'src/common/guards/permission.guard';
+import { RequirePermissions } from 'src/common/decorators/permissions.decorator';
 
 @ApiTags('Products')
 @Controller({
@@ -25,7 +23,7 @@ export class ProductsController {
     
     @Post('/add')
     @UseGuards(AuthGuard, PermissionGuard)
-    @RequirePermissions('product.create')
+    @RequirePermissions(PERMISSIONS.PRODUCT.CREATE)
     @ApiOperation({summary:'Add product'})
     @ApiConsumes('multipart/form-data')
     @ApiBody({type:ProductDto})
@@ -94,7 +92,7 @@ export class ProductsController {
 
     @Put('/update/:id')
     @UseGuards(AuthGuard, PermissionGuard)
-    @RequirePermissions('product.update')
+    @RequirePermissions(PERMISSIONS.PRODUCT.UPDATE)
     @ApiOperation({summary:'Update product'})
     @ApiConsumes('multipart/form-data')
     @ApiBody({type:UpdateProductDto})
@@ -168,7 +166,7 @@ export class ProductsController {
     
     @Delete('/delete/:id')
     @UseGuards(AuthGuard, PermissionGuard)
-    @RequirePermissions('product.deleteParticularProduct')
+    @RequirePermissions(PERMISSIONS.PRODUCT.DELETE)
     @ApiOperation({summary:'Delete specific product'})
     @ApiBearerAuth('access-token')
 
@@ -182,7 +180,7 @@ export class ProductsController {
     
     @Delete('/deleteAll')
     @UseGuards(AuthGuard, PermissionGuard)
-    @RequirePermissions('product.deleteAll')
+    @RequirePermissions(PERMISSIONS.PRODUCT.DELETE_ALL)
     @ApiOperation({summary:'Delete all products'})
     @ApiBearerAuth('access-token')
 
@@ -192,7 +190,7 @@ export class ProductsController {
     
     @Get('/all')
     @UseGuards(AuthGuard, PermissionGuard)
-    @RequirePermissions('product.findAll')
+    @RequirePermissions(PERMISSIONS.PRODUCT.FIND)
     @ApiOperation({summary:'Fetch all products list'})
     @ApiBearerAuth('access-token')
     
@@ -202,7 +200,7 @@ export class ProductsController {
     
     @Get('/details/:id')
     @UseGuards(AuthGuard, PermissionGuard)
-    @RequirePermissions('product.findParticularProduct')
+    @RequirePermissions(PERMISSIONS.PRODUCT.FIND_PARTICULAR)
     @ApiOperation({summary:'Fetch specific product from the list'})
     @ApiBearerAuth('access-token')
     

@@ -5,13 +5,13 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { extname } from 'path';
 import { AuthGuard } from 'src/common/guards/auth.guard';
-import { RolesGuard } from 'src/common/guards/roles.guard';
-import { Roles } from 'src/roles/roles.decorator';
-import { Role } from 'src/roles/roles.enum';
 import { PaginationQueryDto } from 'src/common/dto/pagination-query.dto';
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Types } from 'mongoose';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth-guard';
+import { PermissionGuard } from 'src/common/guards/permission.guard';
+import { RequirePermissions } from 'src/common/decorators/permissions.decorator';
+import { PERMISSIONS } from 'src/constants/permissions';
 
 @ApiTags('Users')
 @Controller({
@@ -83,8 +83,8 @@ export class UsersController {
     }
 
     @Get('/list')
-    @UseGuards(AuthGuard, RolesGuard)
-    @Roles(Role.Admin)
+    @UseGuards(AuthGuard, PermissionGuard)
+    @RequirePermissions(PERMISSIONS.USER.FIND)
     @ApiOperation({ summary: 'Fetch all user' })
     @ApiBearerAuth('access-token')
 
@@ -93,8 +93,8 @@ export class UsersController {
     }
 
     @Put('/:id')
-    @UseGuards(AuthGuard, RolesGuard)
-    @Roles(Role.Admin, Role.User)
+    @UseGuards(AuthGuard, PermissionGuard)
+    @RequirePermissions(PERMISSIONS.USER.UPDATE)
     @ApiOperation({ summary: 'Update user profile' })
     @ApiConsumes('multipart/form-data')
     @ApiBody({ type: UpdateUserDto })
@@ -163,8 +163,8 @@ export class UsersController {
     }
 
     @Delete('/:id')
-    @UseGuards(AuthGuard, RolesGuard)
-    @Roles(Role.Admin)
+    @UseGuards(AuthGuard, PermissionGuard)
+    @RequirePermissions(PERMISSIONS.USER.DELETE)
     @ApiOperation({ summary: 'Delete specific user' })
     @ApiBearerAuth('access-token')
 
@@ -178,9 +178,9 @@ export class UsersController {
         return this.usersService.deleteUser(objectId);
     }
 
-    @UseGuards(JwtAuthGuard,RolesGuard)
     @Get('/profile/:id')
-    @Roles(Role.Admin, Role.User)
+    @UseGuards(JwtAuthGuard,PermissionGuard)
+    @RequirePermissions(PERMISSIONS.USER.FIND_PARTICULAR)
     @ApiOperation({ summary: 'Fecth specific user' })
     @ApiBearerAuth('access-token')
 

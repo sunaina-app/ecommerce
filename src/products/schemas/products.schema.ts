@@ -1,26 +1,29 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { HydratedDocument } from "mongoose";
+import { HydratedDocument, Types } from "mongoose";
 
 export type ProductsDocument = HydratedDocument<Products>;
 
-@Schema({timestamps:true})
+@Schema({ timestamps: true })
 
-export class Products{
-
-    @Prop()
-    name!:string;
-    
-    @Prop()
-    quantity!:number;
-    
-    @Prop()
-    price!:number;
-    
-    @Prop()
-    variant!:string;
+export class Products {
 
     @Prop()
-    images!:string[];
+    name!: string;
+
+    @Prop()
+    quantity!: number;
+
+    @Prop()
+    price!: number;
+
+    @Prop()
+    variant!: string;
+
+    @Prop()
+    images!: string[];
+
+    @Prop({type: Types.ObjectId, ref: 'Category', required:true})
+    category!:Types.ObjectId;
 
 }
 

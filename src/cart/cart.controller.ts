@@ -2,11 +2,11 @@ import { BadRequestException, Body, Controller, Get, Param, Post, Request, UseGu
 import { CartDto } from './dto/cart.dto';
 import { CartService } from './cart.service';
 import { AuthGuard } from 'src/common/guards/auth.guard';
-import { RolesGuard } from 'src/common/guards/roles.guard';
-import { Roles } from 'src/roles/roles.decorator';
-import { Role } from 'src/roles/roles.enum';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Types } from 'mongoose';
+import { PermissionGuard } from 'src/common/guards/permission.guard';
+import { RequirePermissions } from 'src/common/decorators/permissions.decorator';
+import { PERMISSIONS } from 'src/constants/permissions';
 
 @ApiTags('Cart')
 @Controller({
@@ -18,8 +18,8 @@ export class CartController {
     constructor(private readonly cartService: CartService) { }
 
     @Post('/addProduct')
-    @UseGuards(AuthGuard, RolesGuard)
-    @Roles(Role.Admin, Role.User)
+    @UseGuards(AuthGuard, PermissionGuard)
+    @RequirePermissions(PERMISSIONS.CART.ADD)
     @ApiOperation({ summary: 'Add product in the cart' })
     @ApiBearerAuth('access-token')
 
@@ -28,8 +28,8 @@ export class CartController {
     }
 
     @Post('/deleteProduct')
-    @UseGuards(AuthGuard, RolesGuard)
-    @Roles(Role.Admin, Role.User)
+    @UseGuards(AuthGuard, PermissionGuard)
+    @RequirePermissions(PERMISSIONS.CART.DELETE)
     @ApiOperation({ summary: 'Delete Product from the cart' })
     @ApiBearerAuth('access-token')
 
@@ -38,8 +38,8 @@ export class CartController {
     }
 
     @Get('/all/:userId')
-    @UseGuards(AuthGuard, RolesGuard)
-    @Roles(Role.Admin, Role.User)
+    @UseGuards(AuthGuard, PermissionGuard)
+    @RequirePermissions(PERMISSIONS.CART.FIND)
     @ApiOperation({ summary: 'Fetch all cart items' })
     @ApiBearerAuth('access-token')
 

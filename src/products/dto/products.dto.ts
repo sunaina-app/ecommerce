@@ -41,6 +41,14 @@ export class ProductDto {
     @Allow()
     @ApiProperty({ type: 'array', items: { type:'string', format: 'binary' } })
     image!: any[];
+
+    @IsNotEmpty()
+    @IsMongoId()
+    @ApiProperty({
+        example: "6jkhkh82q88333838jhd9294",
+        description: 'Product category'
+    })
+    category!:string;
 }
 
 export class UpdateProductDto {
@@ -89,4 +97,12 @@ export class UpdateProductDto {
     @IsOptional()
     @ApiPropertyOptional({ type: 'array', items: { type:'string', format: 'binary' } })
     image?: any[];
+
+    @IsOptional()
+    @IsMongoId()
+    @ApiProperty({
+        example: "6jkhkh82q88333838jhd9294",
+        description: 'Product category'
+    })
+    category?:string;
 }

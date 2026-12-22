@@ -20,9 +20,6 @@ export class Users{
     @Prop()
     mobileNo?:string;
 
-    // @Prop({type: String, enum: Role, default: Role.User})
-    // role!:Role;
-
     @Prop({
         type: Types.ObjectId,
         ref: 'Roles'

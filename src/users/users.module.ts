@@ -7,7 +7,7 @@ import { Roles, RoleSchema } from 'src/roles/schemas/roles.schema';
 
 @Module({
   providers: [UsersService],
-  exports:[UsersService],
+  exports:[UsersService,MongooseModule],
   controllers: [UsersController],
   imports: [MongooseModule.forFeature([{name: Users.name, schema:UsersSchema},{name: Roles.name, schema:RoleSchema}])]
 })

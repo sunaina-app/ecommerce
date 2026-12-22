@@ -1,19 +1,19 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { HydratedDocument, Types } from "mongoose";
-import { Permission } from "src/permission/schemas/permission.schema";
 
 export type RolesDocument = HydratedDocument<Roles>;
 
-@Schema({timestamps:true})
-export class Roles{
+@Schema({ timestamps: true })
+export class Roles {
 
-    @Prop({unique:true})
-    name!:string;
+    @Prop({ unique: true })
+    name!: string;
 
     @Prop({
-        type:[{type: Types.ObjectId, ref: 'Permission'}]
+        type: [String],
+        default: [],
     })
-    permissions!: Permission[]
+    permissions!: string[];
 
 }
 

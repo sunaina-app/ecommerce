@@ -4,8 +4,10 @@ import { RolesDto, UpdateRolesDto } from './dto/roles.dto';
 import { Types } from 'mongoose';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { AuthGuard } from '@nestjs/passport';
-import { PermissionGuard } from 'src/permission/permission.guard';
-import { RequirePermissions } from 'src/permission/permission.decorator';
+import { PermissionGuard } from 'src/common/guards/permission.guard';
+import { RequirePermissions } from 'src/common/decorators/permissions.decorator';
+import { PERMISSIONS } from 'src/constants/permissions';
+import { RolesSeeder } from './roles.seeder';
 
 @ApiTags('Roles')
 
@@ -15,11 +17,11 @@ import { RequirePermissions } from 'src/permission/permission.decorator';
 })
 export class RolesController {
 
-    constructor(private readonly roleService: RolesService) { }
+    constructor(private readonly roleService: RolesService,private readonly roleSeeder: RolesSeeder) { }
 
     @Post('/add')
     @UseGuards(AuthGuard('jwt'), PermissionGuard)
-    @RequirePermissions('roles.create')
+    @RequirePermissions(PERMISSIONS.ROLE.CREATE)
     @ApiOperation({summary: 'Create Role'})
     @ApiBody({type: RolesDto})
     @ApiBearerAuth('access-token')
@@ -29,7 +31,7 @@ export class RolesController {
 
     @Put('/update')
     @UseGuards(AuthGuard('jwt'), PermissionGuard)
-    @RequirePermissions('roles.update')
+    @RequirePermissions(PERMISSIONS.ROLE.UPDATE)
     @ApiOperation({summary: 'Update Role'})
     @ApiBody({type: UpdateRolesDto})
     @ApiBearerAuth('access-token')
@@ -39,7 +41,7 @@ export class RolesController {
 
     @Delete('/delete/:id')
     @UseGuards(AuthGuard('jwt'), PermissionGuard)
-    @RequirePermissions('roles.delete')
+    @RequirePermissions(PERMISSIONS.ROLE.DELETE)
     @ApiOperation({summary: 'Delete Role'})
     @ApiBearerAuth('access-token')
     deleteRoles(@Param('id') id: string) {
@@ -52,7 +54,7 @@ export class RolesController {
 
     @Delete('/deleteAll')
     @UseGuards(AuthGuard('jwt'), PermissionGuard)
-    @RequirePermissions('roles.deleteAll')
+    @RequirePermissions(PERMISSIONS.ROLE.DELETE_ALL)
     @ApiOperation({summary: 'Delete All Role'})
     @ApiBearerAuth('access-token')
     deleteAllRoles() {
@@ -60,6 +62,6 @@ export class RolesController {
     }
 
     async onModuleInit(){
-        await this.roleService.seedDefaultRoles();
+        await this.roleSeeder.seedDefaultRoles();
     }
 }
