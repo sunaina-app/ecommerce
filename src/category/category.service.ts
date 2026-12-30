@@ -40,7 +40,7 @@ export class CategoryService {
         const category = new this.categoryData({
             name,
             slug: slug.toLowerCase(),
-            parent: parent ? new Types.ObjectId (parent) : null,
+            parent: parent ? new Types.ObjectId(parent) : null,
             isActive: dto.isActive ?? true,
         });
 
@@ -56,8 +56,6 @@ export class CategoryService {
                 .sort({ name: 1 })
                 .lean()
                 .exec();
-
-            console.log('All categories:', categories);
 
             return categories;
 
@@ -173,5 +171,9 @@ export class CategoryService {
         }
 
         return await this.categoryData.findByIdAndDelete(id);
+    }
+
+    async findCategoryById(id: Types.ObjectId) {
+        return this.categoryData.findById(id).exec();
     }
 }

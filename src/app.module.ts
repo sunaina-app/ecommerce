@@ -15,6 +15,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 import { RolesModule } from './roles/roles.module';
 import { CategoryModule } from './category/category.module';
+import { RecommendationsModule } from './recommendations/recommendations.module';
 
 @Module({
   imports: [
@@ -35,6 +36,7 @@ import { CategoryModule } from './category/category.module';
     }),
     RolesModule,
     CategoryModule,
+    RecommendationsModule,
   ],
 
   controllers: [AppController],

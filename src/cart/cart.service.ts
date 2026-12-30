@@ -40,7 +40,7 @@ export class CartService {
                 name: findProduct.name,
                 quantity: quantity || 1,
                 price: findProduct.price * (quantity || 1),
-                variant: findProduct.variant,
+                // hasvariant: findProduct.hasvariant,
                 product_images: findProduct.images,
                 user_id: new Types.ObjectId(userId)
             });

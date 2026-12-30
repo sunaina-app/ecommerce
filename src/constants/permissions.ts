@@ -7,6 +7,7 @@ export const PERMISSIONS = {
         DELETE_ALL: 'product.deleteAll',
         FIND: 'product.find',
         FIND_PARTICULAR: 'product.findParticular',
+        GENERATE_VARIANT: 'product.generateProductVariants'
     },
 
     CART: {

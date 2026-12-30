@@ -1,5 +1,7 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
 import { HydratedDocument, Types } from "mongoose";
+import { ProductAttribute, ProductAttributeSchema } from "./product-attribute.schema";
+import { ProductVariant, ProductVariantSchema } from "./product-variant.schema";
 
 export type ProductsDocument = HydratedDocument<Products>;
 
@@ -7,23 +9,35 @@ export type ProductsDocument = HydratedDocument<Products>;
 
 export class Products {
 
-    @Prop()
+    @Prop({ required: true, trim: true })
     name!: string;
 
-    @Prop()
+    @Prop({ min: 0, default: 0 })
     quantity!: number;
 
-    @Prop()
+    @Prop({ min: 0, default: 0 })
     price!: number;
 
-    @Prop()
-    variant!: string;
-
-    @Prop()
+    @Prop({ type: [String], default: [] })
     images!: string[];
 
     @Prop({type: Types.ObjectId, ref: 'Category', required:true})
     category!:Types.ObjectId;
+
+    @Prop({ default: false })
+    hasVariants!: boolean;
+
+    @Prop({
+        type: [ProductAttributeSchema],
+        default: []
+    })
+    attributes!: ProductAttribute[];
+
+    @Prop({
+        type: [ProductVariantSchema],
+        default: []
+    })
+    variants!: ProductVariant[];
 
 }
 
