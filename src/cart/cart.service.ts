@@ -40,7 +40,7 @@ export class CartService {
                 name: findProduct.name,
                 quantity: quantity || 1,
                 price: findProduct.price * (quantity || 1),
-                variant: findProduct.variant,
+                // hasvariant: findProduct.hasvariant,
                 product_images: findProduct.images,
                 user_id: new Types.ObjectId(userId)
             });
@@ -128,7 +128,7 @@ export class CartService {
 
             } else if (qty == 0) {
 
-                const deleteProduct = await this.cart.findOneAndDelete({ product_id: productObjectId });
+                const deleteProduct = await this.cart.findOneAndDelete({ product_id: productObjectId, user_id:userObjectId });
 
                 if (!deleteProduct) {
                     throw new NotFoundException(`Product with ID ${productId} was not found in your cart`);

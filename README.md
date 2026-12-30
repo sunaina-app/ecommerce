@@ -1,98 +1,253 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# E-Commerce Backend API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A RESTful e-commerce backend application built using **NestJS, TypeScript, MongoDB, and Mongoose**. The application provides APIs for user authentication, user management, product management, shopping cart operations, order management, and role-based access control.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Features
 
-## Description
+- **Authentication and Authorization**
+  - User authentication using JWT (JSON Web Tokens)
+  - Passport.js integration for authentication
+  - Protected routes using authentication guards
+  - Role-based access control (RBAC)
+  - Dynamic roles and permissions
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- **User Management**
+  - User registration and login
+  - User profile management
+  - Profile photo upload
+  - Role-based access to user information
+  - Password hashing using bcrypt
 
-## Project setup
+- **Product Management**
+  - Create and manage products
+  - Product image uploads
+  - Product details and pricing
+  - Admin-only product creation
+
+- **Shopping Cart**
+  - Add products to the cart
+  - Manage cart items and quantities
+  - Update and remove cart items
+
+- **Order Management**
+  - Create and manage orders
+  - Store shipping address and order totals
+  - Track order status
+
+- **Validation and Error Handling**
+  - DTO-based request validation
+  - Global validation using `ValidationPipe`
+  - Standardized API responses
+  - Exception handling
+
+- **API Documentation**
+  - Swagger API documentation
+  - Bearer token authentication support for protected endpoints
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| NestJS | Backend framework |
+| TypeScript | Programming language |
+| Node.js | JavaScript runtime |
+| MongoDB | NoSQL database |
+| Mongoose | MongoDB object modeling |
+| Passport.js | Authentication integration |
+| JWT | Token-based authentication |
+| bcrypt | Password hashing |
+| class-validator | Request validation |
+| class-transformer | Data transformation |
+| Swagger | API documentation |
+
+## Prerequisites
+
+Before running the project, make sure you have installed:
+
+- Node.js
+- npm
+- MongoDB (local installation or a MongoDB Atlas connection)
+
+## Project Setup
+
+### 1. Clone the Repository
 
 ```bash
-$ npm install
+git clone <your-repository-url>
 ```
 
-## Compile and run the project
+Navigate to the project directory:
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+cd ecommerce
 ```
 
-## Run tests
+### 2. Install Dependencies
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm install
 ```
 
-## Deployment
+### 3. Configure Environment Variables
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Create a `.env` file in the project root directory.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Example configuration:
+
+```env
+PORT=3000
+
+MONGODB_URI=mongodb://127.0.0.1:27017/ecommerce
+
+JWT_SECRET=your_access_token_secret
+JWT_EXPIRES_IN=60m
+
+JWT_REFRESH_SECRET=your_refresh_token_secret
+```
+
+**Important:**
+
+- Replace the example secrets with secure values.
+- Use the actual environment variable names expected by your application.
+- Never commit your real `.env` file or production secrets to GitHub.
+- Keep an `.env.example` file containing placeholder values for other developers.
+
+### 4. Run the Application
+
+Development mode:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm run start
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Watch mode:
 
-## Resources
+```bash
+npm run start:dev
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+Production mode:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```bash
+npm run build
+npm run start:prod
+```
 
-## Support
+The application runs on the port configured in your environment variables. If the port is `3000`, the base URL is:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```text
+http://localhost:3000
+```
 
-## Stay in touch
+## API Documentation
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+The application uses Swagger to document API endpoints.
+
+If Swagger is configured at `/api`, open:
+
+```text
+http://localhost:3000/api
+```
+
+Use the **Authorize** option in Swagger to provide a JWT bearer token when testing protected endpoints.
+
+> Note: Update the URL if your Swagger path or global API prefix is configured differently.
+
+## API Modules
+
+The backend is organized into modules to separate application responsibilities.
+
+| Module | Responsibility |
+|---|---|
+| Auth | Authentication and JWT token handling |
+| Users | User registration and profile management |
+| Roles | Role management |
+| Permissions | Permission management |
+| Products | Product management and image uploads |
+| Cart | Shopping cart operations |
+| Orders | Order management |
+
+The exact modules and endpoints depend on the current project implementation.
+
+## Authentication
+
+Protected endpoints use JWT-based authentication.
+
+Include the access token in the request header:
+
+```http
+Authorization: Bearer <your-access-token>
+```
+
+Authentication guards verify the token, while role and permission guards restrict access according to the user's assigned role and permissions.
+
+## File Uploads
+
+The application supports image uploads for user profiles and products.
+
+Uploaded files may be served from the configured uploads directory. Check the application's static file configuration for the correct public URL.
+
+Do not expose sensitive files or allow unrestricted file uploads in production.
+
+## Validation and API Responses
+
+The application uses Data Transfer Objects (DTOs) to validate incoming requests.
+
+Validation can be configured to reject unknown properties and transform incoming values.
+
+API responses may follow a standardized structure, such as:
+
+```json
+{
+  "success": true,
+  "message": "Request successful",
+  "data": {}
+}
+```
+
+The exact response structure depends on the endpoint and configured interceptors.
+
+## Running Tests
+
+Run unit tests:
+
+```bash
+npm run test
+```
+
+Run end-to-end tests:
+
+```bash
+npm run test:e2e
+```
+
+Generate test coverage:
+
+```bash
+npm run test:cov
+```
+
+## Build
+
+Compile the application:
+
+```bash
+npm run build
+```
+
+The compiled output is generated according to the project's TypeScript configuration.
+
+## Security Notes
+
+- Keep database credentials and JWT secrets in environment variables.
+- Hash passwords before saving them to the database.
+- Validate incoming request data.
+- Protect private endpoints using authentication and authorization guards.
+- Restrict file upload types and sizes.
+- Configure CORS appropriately for the frontend application.
+- Use HTTPS in production.
+- Avoid committing `.env` files, uploaded private files, or other sensitive information.
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is intended for learning and development purposes. Add the appropriate license information if the project is distributed publicly.

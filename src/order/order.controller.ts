@@ -1,12 +1,12 @@
 import { Body, Controller, Post, Request, UseGuards } from '@nestjs/common';
 import { AuthGuard } from 'src/common/guards/auth.guard';
-import { Roles } from 'src/roles/roles.decorator';
-import { Role } from 'src/roles/roles.enum';
-import { RolesGuard } from 'src/common/guards/roles.guard';
 import { OrderService } from './order.service';
 import { OrderDto } from './dto/order.dto';
 import { Types } from 'mongoose';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { PermissionGuard } from 'src/common/guards/permission.guard';
+import { RequirePermissions } from 'src/common/decorators/permissions.decorator';
+import { PERMISSIONS } from 'src/constants/permissions';
 
 @ApiTags('Order')
 @Controller({
@@ -18,8 +18,8 @@ export class OrderController {
     constructor(private readonly order: OrderService) { }
 
     @Post('/placeOrder')
-    @UseGuards(AuthGuard, RolesGuard)
-    @Roles(Role.Admin, Role.User)
+    @UseGuards(AuthGuard, PermissionGuard)
+    @RequirePermissions(PERMISSIONS.ORDER.PLACE)
     @ApiOperation({summary :'Place Order'})
     @ApiBearerAuth('access-token')
 
